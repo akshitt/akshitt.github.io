@@ -110,9 +110,9 @@ function setAura(color) {
   if (posterDot) posterDot.style.backgroundColor = color;
 }
 
-function triggerLaunch(url, accent, x, y, openInNewTab) {
-  if (openInNewTab || reducedMotion) {
-    window.open(url, openInNewTab ? '_blank' : '_self', openInNewTab ? 'noopener,noreferrer' : undefined);
+function triggerLaunch(url, accent, x, y) {
+  if (reducedMotion) {
+    window.open(url, '_blank', 'noopener,noreferrer');
     return;
   }
   launchRipple.style.left = `${x}px`;
@@ -121,16 +121,14 @@ function triggerLaunch(url, accent, x, y, openInNewTab) {
   launchRipple.classList.remove('is-expanding');
   void launchRipple.offsetWidth;
   launchRipple.classList.add('is-expanding');
-  setTimeout(() => {
-    window.location.href = url;
-  }, 290);
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /* Render Featured 4 Bento Cards */
 function renderFeatured() {
   const grid = document.getElementById('featuredGrid');
   grid.innerHTML = APPS.filter(a => a.tier === 'featured').map(app => `
-    <a class="app-card ${app.span}" href="${app.url}" data-app-id="${app.id}" style="--accent:${app.accent}">
+    <a class="app-card ${app.span}" href="${app.url}" target="_blank" rel="noopener noreferrer" data-app-id="${app.id}" style="--accent:${app.accent}">
       <span class="card-sheen" aria-hidden="true"></span>
       <div class="card-top">
         <div class="icon-well">
@@ -208,7 +206,7 @@ function renderFeatured() {
       }
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, false);
+      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
     });
 
     card.querySelector('[data-repo-url]')?.addEventListener('keydown', e => {
@@ -225,7 +223,7 @@ function renderFeatured() {
 function renderSecondary() {
   const grid = document.getElementById('secondaryGrid');
   grid.innerHTML = APPS.filter(a => a.tier === 'secondary').map(app => `
-    <a class="mini-card" href="${app.url}" data-app-id="${app.id}" style="--accent:${app.accent}">
+    <a class="mini-card" href="${app.url}" target="_blank" rel="noopener noreferrer" data-app-id="${app.id}" style="--accent:${app.accent}">
       <div class="mini-glyph" aria-hidden="true">${app.glyph}</div>
       <div class="mini-text">
         <h3 class="mini-title">${app.name}</h3>
@@ -242,7 +240,7 @@ function renderSecondary() {
     card.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, false);
+      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
     });
   });
 }
@@ -252,7 +250,7 @@ function renderDock() {
   const dock = document.getElementById('appDock');
   const featured = APPS.filter(a => a.tier === 'featured');
   dock.innerHTML = featured.map(app => `
-    <a class="dock-item" href="${app.url}" data-label="${app.name}" data-app-id="${app.id}" aria-label="${app.name}">
+    <a class="dock-item" href="${app.url}" target="_blank" rel="noopener noreferrer" data-label="${app.name}" data-app-id="${app.id}" aria-label="${app.name}">
       <img src="${app.icon}" alt="" loading="eager" />
     </a>
   `).join('') + `
@@ -267,7 +265,7 @@ function renderDock() {
     item.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight - 40, false);
+      triggerLaunch(app.url, app.accent, e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight - 40);
     });
   });
 
@@ -308,7 +306,7 @@ function renderPaletteResults() {
     return;
   }
   paletteResults.innerHTML = filteredApps.map((app, i) => `
-    <a class="pal-item ${i === selectedIndex ? 'is-selected' : ''}" href="${app.url}" data-pal-idx="${i}" role="option" aria-selected="${i === selectedIndex}">
+    <a class="pal-item ${i === selectedIndex ? 'is-selected' : ''}" href="${app.url}" target="_blank" rel="noopener noreferrer" data-pal-idx="${i}" role="option" aria-selected="${i === selectedIndex}">
       <span class="pal-icon" style="background:${app.icon ? 'transparent' : `color-mix(in srgb, ${app.accent} 18%, transparent)`};color:${app.accent}">
         ${app.icon ? `<img src="${app.icon}" alt="" />` : app.glyph}
       </span>
@@ -329,7 +327,7 @@ function renderPaletteResults() {
       if (!app || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       closePalette();
-      triggerLaunch(app.url, app.accent, window.innerWidth / 2, window.innerHeight / 2, false);
+      triggerLaunch(app.url, app.accent, window.innerWidth / 2, window.innerHeight / 2);
     });
   });
 }
@@ -383,7 +381,7 @@ paletteInput.addEventListener('keydown', e => {
     e.preventDefault();
     const app = filteredApps[selectedIndex];
     closePalette();
-    triggerLaunch(app.url, app.accent, window.innerWidth / 2, window.innerHeight / 2, false);
+    triggerLaunch(app.url, app.accent, window.innerWidth / 2, window.innerHeight / 2);
   }
 });
 

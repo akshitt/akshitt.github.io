@@ -111,13 +111,13 @@ body.dock-hidden {
 }
 
 .launch-ripple.is-expanding {
-  animation: rippleExpand 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: rippleExpand 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes rippleExpand {
-  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.42; }
-  65% { opacity: 0.92; }
-  100% { transform: translate(-50%, -50%) scale(160); opacity: 1; }
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.38; }
+  45% { opacity: 0.24; }
+  100% { transform: translate(-50%, -50%) scale(90); opacity: 0; }
 }
 
 .shell {
