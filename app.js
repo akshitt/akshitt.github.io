@@ -87,6 +87,30 @@ const APPS = [
     accent: '#FBBF24',
     glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5"></path><path d="M12 12v9"></path><path d="M12 12L4 7.5"></path></svg>',
     tags: ['Three.js', 'History', '3D']
+  },
+  {
+    id: 'taigatv',
+    index: '08',
+    tier: 'secondary',
+    name: 'TaigaTV Launcher',
+    subtitle: 'Ad-free Fire TV home launcher with 40 wallpapers & weather.',
+    url: 'https://github.com/akshitt/TaigaTV',
+    repo: 'https://github.com/akshitt/TaigaTV',
+    accent: '#34D399',
+    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 18v3"></path></svg>',
+    tags: ['Fire TV', 'Android', 'Launcher']
+  },
+  {
+    id: 'firewatch',
+    index: '09',
+    tier: 'secondary',
+    name: 'FireWatch Remote',
+    subtitle: 'Galaxy Watch touchpad & D-Pad remote for Amazon Fire TV.',
+    url: 'https://github.com/akshitt/FireWatch',
+    repo: 'https://github.com/akshitt/FireWatch',
+    accent: '#FB923C',
+    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3"></path><path d="M9 18v3h6v-3"></path><circle cx="12" cy="12" r="1.5"></circle></svg>',
+    tags: ['Wear OS', 'Galaxy Watch', 'Fire TV']
   }
 ];
 
