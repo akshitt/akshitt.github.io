@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "Akshitt — App Studio",
+  "short_name": "App Studio",
+  "description": "Swiss kinetic poster hub for PYQ Vault, CA Vault, MP Prelims, CineSpace, and more apps by Akshitt.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "PYQ Vault", "url": "https://akshitt.github.io/pyq-vault/" },
+    { "name": "CA Vault", "url": "https://akshitt.github.io/ca-vault/" },
+    { "name": "MP Prelims", "url": "https://akshitt.github.io/MPPSC-Prelims-Prep/" },
+    { "name": "CineSpace", "url": "https://akshitt.github.io/CineSpace/" }
+  ]
+}

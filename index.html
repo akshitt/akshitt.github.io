@@ -1,20 +1,205 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Akshitt — App Studio</title>
+  <meta name="description" content="A curated Swiss-poster launcher for PYQ Vault, CA Vault, MP Prelims, CineSpace, and more web apps by Akshitt." />
+  <meta name="theme-color" content="#F5F3EE" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="App Studio" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
 
-<div class="home">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-  <h1>Posts</h1>
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hub_theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        var lh = localStorage.getItem('hub_light_hue');
+        var dh = localStorage.getItem('hub_dark_hue');
+        if (lh !== null) document.documentElement.style.setProperty('--light-hue', lh);
+        if (dh !== null) document.documentElement.style.setProperty('--dark-hue', dh);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Ambient Aura Cross-Fade layer -->
+  <div class="aura-layer" id="auraLayer" aria-hidden="true"></div>
+  <!-- Subtle architectural dot-grid canvas -->
+  <div class="dot-grid" aria-hidden="true"></div>
+  <!-- Launch ripple overlay -->
+  <div class="launch-ripple" id="launchRipple" aria-hidden="true"></div>
 
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
+  <div class="shell">
+    <!-- Top Architectural Masthead Bar -->
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Akshitt App Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-word">AKSHITT<span class="brand-slash">/</span>STUDIO</span>
+      </a>
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+      <div class="topbar-actions">
+        <div class="live-summary" id="liveSummary" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveSummaryText">7 apps live</span>
+        </div>
 
-</div>
+        <button class="icon-btn" id="openPaletteBtn" type="button" aria-label="Search apps">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <div class="gear-wrap" id="gearWrap">
+          <button class="icon-btn" id="gearBtn" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <div class="gear-popover" id="gearPopover" role="menu" aria-label="Appearance and layout settings" hidden>
+            <div class="pop-section">
+              <div class="pop-label">Appearance</div>
+              <div class="segmented" role="group" aria-label="Theme mode">
+                <button type="button" class="seg-btn" data-set-theme="light">Light</button>
+                <button type="button" class="seg-btn" data-set-theme="dark">Dark</button>
+              </div>
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-row">
+                <label class="pop-label" for="lightHueSlider">Light paper tint</label>
+                <span class="pop-val" id="lightHueVal">42°</span>
+              </div>
+              <input id="lightHueSlider" class="hue-slider hue-light" type="range" min="0" max="360" value="42" />
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-row">
+                <label class="pop-label" for="darkHueSlider">Dark obsidian tint</label>
+                <span class="pop-val" id="darkHueVal">220°</span>
+              </div>
+              <input id="darkHueSlider" class="hue-slider hue-dark" type="range" min="0" max="360" value="220" />
+            </div>
+
+            <div class="pop-divider"></div>
+
+            <div class="pop-section pop-toggle-row">
+              <span class="pop-label">Quick dock</span>
+              <button type="button" class="switch" id="dockToggle" role="switch" aria-checked="true" aria-label="Toggle floating app dock">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+
+            <button type="button" class="pop-action-btn" id="installAppBtn" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span>Install App</span>
+            </button>
+
+            <div class="ios-install-hint" id="iosInstallHint" hidden>
+              Tap Share, then choose Add to Home Screen.
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Swiss Kinetic Poster Hero -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-meta">
+          <span class="eyebrow">INDEX 2026</span>
+          <span class="hero-rule" aria-hidden="true"></span>
+          <span class="eyebrow">PERSONAL WEB SUITE</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line">BUILT TO</span>
+          <span class="line line-accent">THINK <span class="poster-dot" aria-hidden="true"></span> FAST.</span>
+        </h1>
+        <p class="hero-sub">
+          Every flagship vault, exam atlas, and cinema space in one sharp, distraction-free poster index.
+        </p>
+      </section>
+
+      <!-- Featured 4 Asymmetrical Swiss Bento Grid -->
+      <section class="section-block" aria-labelledby="featuredLabel">
+        <div class="section-head">
+          <h2 class="section-label" id="featuredLabel">01 / FLAGSHIP APPS</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-count">04</span>
+        </div>
+        <div class="bento-grid" id="featuredGrid"></div>
+      </section>
+
+      <!-- Secondary "Also Live" Row -->
+      <section class="section-block section-secondary" aria-labelledby="moreLabel">
+        <div class="section-head">
+          <h2 class="section-label" id="moreLabel">02 / ALSO LIVE</h2>
+          <span class="section-line" aria-hidden="true"></span>
+          <span class="section-count">03</span>
+        </div>
+        <div class="secondary-grid" id="secondaryGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>akshitt.github.io</span>
+      <span class="footer-links">
+        <a href="https://github.com/akshitt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/akshitt/akshitt.github.io/tree/legacy-site" target="_blank" rel="noopener noreferrer">Archive</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Tactile Bottom Floating Dock -->
+  <nav class="app-dock" id="appDock" aria-label="Quick app dock"></nav>
+
+  <!-- Command Palette Launcher -->
+  <div class="palette-backdrop" id="paletteBackdrop" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-labelledby="paletteInputLabel">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <label id="paletteInputLabel" for="paletteInput" class="sr-only">Search apps</label>
+        <input id="paletteInput" class="palette-input" type="text" placeholder="Jump to any app or repository..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="palette-close" id="paletteCloseBtn" aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="palette-results" id="paletteResults" role="listbox" aria-label="Matching apps"></div>
+    </div>
+  </div>
+
+  <!-- Update Ready Toast -->
+  <div class="update-toast" id="updateToast" role="status" aria-live="polite" hidden>
+    <span>Update ready</span>
+    <button type="button" id="reloadUpdateBtn">Reload</button>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
