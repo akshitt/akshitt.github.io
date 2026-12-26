@@ -60,7 +60,8 @@ const APPS = [
     subtitle: 'Visual map-backed revision atlas for Uttar Pradesh.',
     url: 'https://akshitt.github.io/up-special-atlas/',
     repo: 'https://github.com/akshitt/up-special-atlas',
-    accent: '#F47C5D',
+    icon: './assets/icons/up-special-atlas.svg',
+    accent: '#C2413B',
     glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>',
     tags: ['Atlas', 'UPPSC']
   },
@@ -224,7 +225,7 @@ function renderSecondary() {
   const grid = document.getElementById('secondaryGrid');
   grid.innerHTML = APPS.filter(a => a.tier === 'secondary').map(app => `
     <a class="mini-card" href="${app.url}" target="_blank" rel="noopener noreferrer" data-app-id="${app.id}" style="--accent:${app.accent}">
-      <div class="mini-glyph" aria-hidden="true">${app.glyph}</div>
+      <div class="mini-glyph ${app.icon ? 'has-icon' : ''}" aria-hidden="true">${app.icon ? `<img src="${app.icon}" alt="${app.name} icon" />` : app.glyph}</div>
       <div class="mini-text">
         <h3 class="mini-title">${app.name}</h3>
         <p class="mini-sub">${app.subtitle}</p>
