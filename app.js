@@ -6,7 +6,7 @@ const APPS = [
     tier: 'featured',
     span: 'span-7',
     name: 'PYQ Vault',
-    subtitle: 'UPSC & UPPSC Mains PYQ archive (2018–2026) with curated Info Banks and value-addition generator.',
+    subtitle: 'UPSC & UPPSC Mains PYQs with Info Banks.',
     url: 'https://akshitt.github.io/pyq-vault/',
     repo: 'https://github.com/akshitt/pyq-vault',
     icon: './assets/icons/pyq-vault.png',
@@ -19,7 +19,7 @@ const APPS = [
     tier: 'featured',
     span: 'span-5',
     name: 'CA Vault',
-    subtitle: 'Current affairs notes, editorial synthesis, and quick-recall revision cards built for speed.',
+    subtitle: 'Current affairs notes & revision cards.',
     url: 'https://akshitt.github.io/ca-vault/',
     repo: 'https://github.com/akshitt/ca-vault',
     icon: './assets/icons/ca-vault.png',
@@ -32,7 +32,7 @@ const APPS = [
     tier: 'featured',
     span: 'span-5',
     name: 'MP Prelims',
-    subtitle: '4-day jumpstarter, 450-theme bank, 900 PYQs, visual atlas, and interactive 55-district map.',
+    subtitle: '450 themes, 900 PYQs & 55-district map.',
     url: 'https://akshitt.github.io/MPPSC-Prelims-Prep/',
     repo: 'https://github.com/akshitt/MPPSC-Prelims-Prep',
     icon: './assets/icons/mp-prelims.png',
@@ -45,7 +45,7 @@ const APPS = [
     tier: 'featured',
     span: 'span-7',
     name: 'CineSpace',
-    subtitle: 'Personal cinema discovery, watchlist curation, and sleek screening library for film nights.',
+    subtitle: 'Cinema discovery & personal watchlist.',
     url: 'https://akshitt.github.io/CineSpace/',
     repo: 'https://github.com/akshitt/CineSpace',
     icon: './assets/icons/cinespace.png',
@@ -276,8 +276,6 @@ function renderDock() {
 
 /* Non-blocking Live Micro-Status Probes */
 function probeStatuses() {
-  let onlineCount = 0;
-  let completed = 0;
   APPS.filter(a => a.tier === 'featured').forEach(app => {
     const pill = document.querySelector(`[data-status-for="${app.id}"]`);
     const txt = pill?.querySelector('.s-txt');
@@ -285,7 +283,6 @@ function probeStatuses() {
     const timer = setTimeout(() => ctrl.abort(), 5000);
     fetch(app.url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
       .then(() => {
-        onlineCount++;
         pill?.classList.add('is-online');
         if (txt) txt.textContent = 'Online';
       })
@@ -294,11 +291,6 @@ function probeStatuses() {
       })
       .finally(() => {
         clearTimeout(timer);
-        completed++;
-        if (completed === 4 && onlineCount > 0) {
-          const summary = document.getElementById('liveSummaryText');
-          if (summary) summary.textContent = `${onlineCount}/4 online`;
-        }
       });
   });
 }
