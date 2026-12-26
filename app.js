@@ -113,16 +113,16 @@ const APPS = [
     tags: ['Wear OS', 'Galaxy Watch', 'Fire TV']
   },
   {
-    id: 'watchpad',
+    id: 'omnicontrol',
     index: '10',
     tier: 'secondary',
-    name: 'WatchPad',
-    subtitle: 'Bluetooth trackpad, voice mic, keyboard & video remote for Watch & Phone.',
-    url: 'https://github.com/akshitt/watchpad',
-    repo: 'https://github.com/akshitt/watchpad',
+    name: 'OmniControl',
+    subtitle: 'Universal Bluetooth trackpad, voice mic, keyboard & video remote for Windows.',
+    url: 'https://github.com/akshitt/OmniControl',
+    repo: 'https://github.com/akshitt/OmniControl',
     accent: '#60A5FA',
     glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5"></rect><path d="M12 19v-4"></path><path d="M8 15h8"></path><circle cx="12" cy="10" r="1.5"></circle></svg>',
-    tags: ['Wear OS', 'Android', 'Windows', 'Bluetooth']
+    tags: ['Windows', 'Android', 'Wear OS', 'Bluetooth']
   }
 ];
 
