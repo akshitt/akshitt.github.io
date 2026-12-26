@@ -65,8 +65,20 @@ const APPS = [
     tags: ['Atlas', 'UPPSC']
   },
   {
-    id: 'trace-journal',
+    id: 'taigatv',
     index: '06',
+    tier: 'featured',
+    name: 'TaigaTV Launcher',
+    subtitle: 'Ad-free Fire TV home launcher with 40 wallpapers & weather.',
+    url: 'https://github.com/akshitt/TaigaTV',
+    repo: 'https://github.com/akshitt/TaigaTV',
+    icon: './assets/icons/taigatv.png',
+    accent: '#2DD4BF',
+    tags: ['Fire TV', 'Android', 'Launcher']
+  },
+  {
+    id: 'trace-journal',
+    index: '07',
     tier: 'secondary',
     name: 'Trace Journal',
     subtitle: 'Quiet weekly reflection and personal log workspace.',
@@ -78,7 +90,7 @@ const APPS = [
   },
   {
     id: 'ujjayini-3d',
-    index: '07',
+    index: '08',
     tier: 'secondary',
     name: 'Ujjayani Simulator',
     subtitle: 'Playable Three.js slice of ancient Avanti (c. 500 BCE).',
@@ -87,18 +99,6 @@ const APPS = [
     accent: '#FBBF24',
     glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5"></path><path d="M12 12v9"></path><path d="M12 12L4 7.5"></path></svg>',
     tags: ['Three.js', 'History', '3D']
-  },
-  {
-    id: 'taigatv',
-    index: '08',
-    tier: 'secondary',
-    name: 'TaigaTV Launcher',
-    subtitle: 'Ad-free Fire TV home launcher with 40 wallpapers & weather.',
-    url: 'https://github.com/akshitt/TaigaTV',
-    repo: 'https://github.com/akshitt/TaigaTV',
-    icon: './assets/icons/taigatv.png',
-    accent: '#2DD4BF',
-    tags: ['Fire TV', 'Android', 'Launcher']
   },
   {
     id: 'firewatch',
