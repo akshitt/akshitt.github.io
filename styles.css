@@ -481,8 +481,8 @@ body.dock-hidden {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 256px;
-  padding: 22px 22px 18px;
+  min-height: 0;
+  padding: 20px 20px 20px 22px;
   border-radius: var(--radius-card);
   border: 1px solid var(--line);
   background: var(--surface);
@@ -584,7 +584,13 @@ body.dock-hidden {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: 7px;
+}
+
+.index-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .card-index {
@@ -622,7 +628,7 @@ body.dock-hidden {
 }
 
 .card-body {
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .card-title-row {
@@ -668,29 +674,12 @@ body.dock-hidden {
   color: var(--ink-muted);
 }
 
-/* Minimal bottom GitHub link row */
-.card-peek {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  opacity: 0.78;
-  transition: opacity 0.24s ease;
-}
-
-.app-card:hover .card-peek,
-.app-card:focus-visible .card-peek {
-  opacity: 1;
-}
-
 .repo-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   color: var(--ink-faint);
   text-decoration: none;
   border-radius: 999px;
@@ -698,8 +687,8 @@ body.dock-hidden {
 }
 
 .repo-link svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .repo-link:hover {

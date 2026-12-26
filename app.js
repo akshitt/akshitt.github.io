@@ -135,7 +135,12 @@ function renderFeatured() {
           <img src="${app.icon}" alt="${app.name} icon" loading="eager" decoding="async" />
         </div>
         <div class="card-index-wrap">
-          <span class="card-index">${app.index}</span>
+          <div class="index-row">
+            <span class="repo-link" role="link" tabindex="0" data-repo-url="${app.repo}" aria-label="${app.name} GitHub repository" title="GitHub">
+              ${GITHUB_SVG}
+            </span>
+            <span class="card-index">${app.index}</span>
+          </div>
           <span class="status-pill" data-status-for="${app.id}">
             <span class="s-dot" aria-hidden="true"></span>
             <span class="s-txt">Checking</span>
@@ -148,11 +153,6 @@ function renderFeatured() {
           <span class="launch-arrow" aria-hidden="true">${ARROW_SVG}</span>
         </div>
         <p class="card-desc">${app.subtitle}</p>
-      </div>
-      <div class="card-peek">
-        <span class="repo-link" role="link" tabindex="0" data-repo-url="${app.repo}" aria-label="${app.name} GitHub repository" title="GitHub">
-          ${GITHUB_SVG}
-        </span>
       </div>
     </a>
   `).join('');
