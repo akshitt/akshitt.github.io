@@ -7,7 +7,7 @@ Zero-build static **Bold Swiss Kinetic Poster** hub uniting all live web apps un
 - `styles.css` — Light/Dark tint-slider CSS tokens (`--light-hue`, `--dark-hue`), 22px dot-grid, ambient aura, 3D card & dock styles.
 - `app.js` — Declarative `APPS` registry, rAF 3D tilt/sheen, aura cross-fade, live `HEAD` status probes, fuzzy palette, dock, launch ripple, theme/PWA logic.
 - `manifest.webmanifest` / `sw.js` — Online-only PWA (network-only SW purges legacy caches, zero data caching).
-- `assets/icons/` — `magic-of-ai.png`, `pyq-vault.png`, `ca-vault.png`, `mp-prelims.png`, `cinespace.png`, `up-special-atlas.svg`, `taigatv.png`, plus hub PWA icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`).
+- `assets/icons/` — `magic-of-ai.png`, `magic-of-ai-title.webp`, `pyq-vault.png`, `ca-vault.png`, `mp-prelims.png`, `cinespace.png`, `up-special-atlas.svg`, `taigatv.png`, plus hub PWA icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`).
 - `.nojekyll` — Serves raw static files directly on GitHub Pages.
 
 ## Data / Schema

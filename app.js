@@ -442,7 +442,7 @@ function syncThemeColor() {
   const theme = document.documentElement.getAttribute('data-theme');
   const lh = Number(lightHueSlider.value);
   const dh = Number(darkHueSlider.value);
-  const color = theme === 'dark' ? `hsl(${dh}, 14%, 7.5%)` : `hsl(${lh}, 28%, 95.5%)`;
+  const color = theme === 'dark' ? `hsl(${dh}, 24%, 8%)` : `hsl(${lh}, 30%, 95.5%)`;
   metaThemeColor.setAttribute('content', color);
   document.querySelectorAll('.seg-btn').forEach(btn => {
     btn.classList.toggle('is-active', btn.dataset.setTheme === theme);
@@ -456,8 +456,8 @@ function setTheme(theme) {
 }
 
 function initSettings() {
-  const lh = localStorage.getItem('hub_light_hue') ?? '42';
-  const dh = localStorage.getItem('hub_dark_hue') ?? '220';
+  const lh = localStorage.getItem('hub_light_hue') ?? '38';
+  const dh = localStorage.getItem('hub_dark_hue') ?? '232';
   lightHueSlider.value = lh;
   darkHueSlider.value = dh;
   lightHueVal.textContent = `${lh}°`;

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Magic of AI</title>
   <meta name="description" content="PYQ Vault, CA Vault, MP Prelims, CineSpace, and more web apps." />
-  <meta name="theme-color" content="#F5F3EE" id="metaThemeColor" />
+  <meta name="theme-color" content="#0F121D" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Magic of AI" />
   <link rel="icon" type="image/png" href="./assets/icons/icon-192.png?v=2" />
   <link rel="icon" href="./favicon.ico?v=2" sizes="any" />
@@ -17,14 +17,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('hub_theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var t = localStorage.getItem('hub_theme') || 'dark';
         document.documentElement.setAttribute('data-theme', t);
         var lh = localStorage.getItem('hub_light_hue');
         var dh = localStorage.getItem('hub_dark_hue');
@@ -37,6 +36,8 @@
 <body>
   <!-- Ambient Aura Cross-Fade layer -->
   <div class="aura-layer" id="auraLayer" aria-hidden="true"></div>
+  <!-- Subtle twilight sky & stardust motes -->
+  <div class="twilight-sky" aria-hidden="true"></div>
   <!-- Subtle architectural dot-grid canvas -->
   <div class="dot-grid" aria-hidden="true"></div>
   <!-- Launch ripple overlay -->
@@ -51,7 +52,9 @@
       </a>
 
       <h1 class="topbar-title">
-        MAGIC OF AI<span class="poster-dot" aria-hidden="true"></span>
+        <a class="title-wordmark-link" href="./" aria-label="Magic of AI">
+          <img class="title-wordmark" src="./assets/icons/magic-of-ai-title.webp" alt="Magic of AI" width="1131" height="466" decoding="async" fetchpriority="high" />
+        </a>
       </h1>
 
       <div class="topbar-actions">
@@ -81,18 +84,18 @@
 
             <div class="pop-section">
               <div class="pop-row">
-                <label class="pop-label" for="lightHueSlider">Light paper tint</label>
-                <span class="pop-val" id="lightHueVal">42°</span>
+                <label class="pop-label" for="lightHueSlider">Light parchment tint</label>
+                <span class="pop-val" id="lightHueVal">38°</span>
               </div>
-              <input id="lightHueSlider" class="hue-slider hue-light" type="range" min="0" max="360" value="42" />
+              <input id="lightHueSlider" class="hue-slider hue-light" type="range" min="0" max="360" value="38" />
             </div>
 
             <div class="pop-section">
               <div class="pop-row">
-                <label class="pop-label" for="darkHueSlider">Dark obsidian tint</label>
-                <span class="pop-val" id="darkHueVal">220°</span>
+                <label class="pop-label" for="darkHueSlider">Dark twilight tint</label>
+                <span class="pop-val" id="darkHueVal">232°</span>
               </div>
-              <input id="darkHueSlider" class="hue-slider hue-dark" type="range" min="0" max="360" value="220" />
+              <input id="darkHueSlider" class="hue-slider hue-dark" type="range" min="0" max="360" value="232" />
             </div>
 
             <div class="pop-divider"></div>
@@ -125,6 +128,7 @@
       <!-- Featured 4 Single-Row Swiss Grid -->
       <section class="section-block" aria-labelledby="featuredLabel">
         <div class="section-head">
+          <svg class="section-star" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>
           <h2 class="section-label" id="featuredLabel">FLAGSHIP</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
@@ -134,6 +138,7 @@
       <!-- Secondary Row -->
       <section class="section-block section-secondary" aria-labelledby="moreLabel">
         <div class="section-head">
+          <svg class="section-star" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>
           <h2 class="section-label" id="moreLabel">MORE</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
