@@ -35,8 +35,8 @@ const APPS = [
     subtitle: '450 themes, 900 PYQs & 55-district map.',
     url: 'https://akshitt.github.io/MPPSC-Prelims-Prep/',
     repo: 'https://github.com/akshitt/MPPSC-Prelims-Prep',
-    icon: './assets/icons/mp-prelims.png',
-    accent: '#34D399',
+    icon: './assets/icons/mp-prelims.png?v=2',
+    accent: '#D96846',
     tags: ['MPPSC', '55 Districts', 'Atlas']
   },
   {
