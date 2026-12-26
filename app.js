@@ -55,14 +55,13 @@ const APPS = [
   {
     id: 'up-special-atlas',
     index: '05',
-    tier: 'secondary',
+    tier: 'featured',
     name: 'UP Special Atlas',
-    subtitle: 'Visual map-backed revision atlas for Uttar Pradesh.',
+    subtitle: 'Map-backed revision atlas for Uttar Pradesh.',
     url: 'https://akshitt.github.io/up-special-atlas/',
     repo: 'https://github.com/akshitt/up-special-atlas',
     icon: './assets/icons/up-special-atlas.svg',
     accent: '#C2413B',
-    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>',
     tags: ['Atlas', 'UPPSC']
   },
   {
@@ -81,7 +80,7 @@ const APPS = [
     id: 'ujjayini-3d',
     index: '07',
     tier: 'secondary',
-    name: 'Ujjayini 3D',
+    name: 'Ujjayani Simulator',
     subtitle: 'Playable Three.js slice of ancient Avanti (c. 500 BCE).',
     url: 'https://akshitt.github.io/ujjayini-mahajanapada-3js/',
     repo: 'https://github.com/akshitt/ujjayini-mahajanapada-3js',
@@ -129,7 +128,7 @@ function triggerLaunch(url, accent, x, y) {
 function renderFeatured() {
   const grid = document.getElementById('featuredGrid');
   grid.innerHTML = APPS.filter(a => a.tier === 'featured').map(app => `
-    <a class="app-card ${app.span}" href="${app.url}" target="_blank" rel="noopener noreferrer" data-app-id="${app.id}" style="--accent:${app.accent}">
+    <a class="app-card" href="${app.url}" target="_blank" rel="noopener noreferrer" data-app-id="${app.id}" style="--accent:${app.accent}">
       <span class="card-sheen" aria-hidden="true"></span>
       <div class="card-top">
         <div class="icon-well">

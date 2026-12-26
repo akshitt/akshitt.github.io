@@ -468,10 +468,10 @@ body.dock-hidden {
   color: var(--ink-faint);
 }
 
-/* Featured 4-Column Single-Row Swiss Grid */
+/* Featured 3-Column Swiss Grid */
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
@@ -695,10 +695,10 @@ body.dock-hidden {
   background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
-/* Secondary "Also Live" Compact Cards */
+/* Secondary "More" Compact Cards */
 .secondary-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
