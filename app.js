@@ -96,8 +96,8 @@ const APPS = [
     subtitle: 'Ad-free Fire TV home launcher with 40 wallpapers & weather.',
     url: 'https://github.com/akshitt/TaigaTV',
     repo: 'https://github.com/akshitt/TaigaTV',
-    accent: '#34D399',
-    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 18v3"></path></svg>',
+    icon: './assets/icons/taigatv.png',
+    accent: '#2DD4BF',
     tags: ['Fire TV', 'Android', 'Launcher']
   },
   {
