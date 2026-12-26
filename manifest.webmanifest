@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Akshitt — App Studio",
-  "short_name": "App Studio",
-  "description": "Swiss kinetic poster hub for PYQ Vault, CA Vault, MP Prelims, CineSpace, and more apps by Akshitt.",
+  "name": "Gemini Subscription Vasool",
+  "short_name": "Gemini Vasool",
+  "description": "PYQ Vault, CA Vault, MP Prelims, CineSpace, and more web apps built with Gemini.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

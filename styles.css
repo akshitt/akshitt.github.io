@@ -414,8 +414,8 @@ body.dock-hidden {
   margin: 0;
   font-family: 'Syne', 'Space Grotesk', sans-serif;
   font-weight: 800;
-  font-size: clamp(2.85rem, 8.2vw, 6.4rem);
-  line-height: 0.92;
+  font-size: clamp(2.4rem, 6.8vw, 5.2rem);
+  line-height: 0.94;
   letter-spacing: -0.04em;
   text-transform: uppercase;
 }
@@ -430,12 +430,12 @@ body.dock-hidden {
 
 .poster-dot {
   display: inline-block;
-  width: 0.28em;
-  height: 0.28em;
+  width: 0.24em;
+  height: 0.24em;
   border-radius: 50%;
   background: #F47C5D;
-  vertical-align: middle;
-  margin: 0 0.08em 0.12em;
+  vertical-align: baseline;
+  margin-left: 0.08em;
   transition: background-color 0.45s ease, transform 0.35s ease;
 }
 
