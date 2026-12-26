@@ -128,7 +128,7 @@ body.dock-hidden {
   padding: calc(18px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 0 calc(24px + env(safe-area-inset-left));
 }
 
-/* Topbar (3-column: smaller Personal Apps left | GEMINI VASOOLI center | actions right) */
+/* Topbar (3-column: smaller Personal Apps left | MAGIC OF AI center | actions right) */
 .topbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -163,24 +163,18 @@ body.dock-hidden {
   white-space: nowrap;
 }
 
-.brand-mark {
-  display: grid;
-  grid-template-columns: repeat(2, 5px);
-  gap: 2px;
-  padding: 4px;
-  border-radius: 6px;
-  background: var(--ink);
+.brand-logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand-mark span {
-  width: 5px;
-  height: 5px;
-  border-radius: 1.5px;
+.brand:hover .brand-logo {
+  transform: rotate(-8deg) scale(1.06);
 }
-.brand-mark span:nth-child(1) { background: #F5B942; }
-.brand-mark span:nth-child(2) { background: #8DA4F7; }
-.brand-mark span:nth-child(3) { background: #D96846; }
-.brand-mark span:nth-child(4) { background: #A994FF; }
 
 .topbar-actions {
   display: flex;

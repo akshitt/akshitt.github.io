@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Magic of AI logo">
+  <defs>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#A994FF" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#8DA4F7" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#8DA4F7" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#A994FF" stop-opacity="0.95" />
+    </linearGradient>
+    <radialGradient id="softAura" cx="50%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#A994FF" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#8DA4F7" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#12141B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="goldHalo" cx="35%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#12141B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian squircle container matching sibling app icons -->
+  <rect x="16" y="16" width="480" height="480" rx="116" ry="116" fill="#12141B" />
+  <rect x="16" y="16" width="480" height="480" rx="116" ry="116" fill="url(#softAura)" />
+  <rect x="16" y="16" width="480" height="480" rx="116" ry="116" fill="url(#goldHalo)" />
+  <rect x="26" y="26" width="460" height="460" rx="108" ry="108" fill="none" stroke="url(#rimGrad)" stroke-width="8" />
+
+  <!-- Subtle celestial astrolabe ring -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#8DA4F7" stroke-width="4" stroke-opacity="0.28" stroke-dasharray="6 16" stroke-linecap="round" />
+
+  <!-- Diagonal mystic orbit (back half behind star) -->
+  <g transform="rotate(-28 256 256)">
+    <path d="M 76 256 A 180 68 0 0 1 436 256" fill="none" stroke="url(#orbitGrad)" stroke-width="10" stroke-opacity="0.55" stroke-linecap="round" />
+  </g>
+
+  <!-- Orbiting crescent & micro-stars -->
+  <path d="M 142 128 A 24 24 0 1 0 174 160 A 18 18 0 1 1 142 128 Z" fill="#F5B942" />
+  <path d="M 378 124 L 385 143 L 404 150 L 385 157 L 378 176 L 371 157 L 352 150 L 371 143 Z" fill="#FAF9F6" opacity="0.92" />
+  <path d="M 134 352 L 140 368 L 156 374 L 140 380 L 134 396 L 128 380 L 112 374 L 128 368 Z" fill="#D96846" />
+  <circle cx="386" cy="358" r="8" fill="#8DA4F7" />
+  <circle cx="256" cy="88" r="5" fill="#F5B942" opacity="0.85" />
+  <circle cx="256" cy="424" r="5" fill="#A994FF" opacity="0.85" />
+
+  <!-- Faceted 4-point celestial AI spark (palette-synced) -->
+  <!-- Top-left facet (gold) -->
+  <path d="M 256 256 L 256 122 C 250 186 210 232 122 256 Z" fill="#F5B942" />
+  <!-- Top-right facet (archival white) -->
+  <path d="M 256 256 L 256 122 C 262 186 302 232 390 256 Z" fill="#FAF9F6" />
+  <!-- Bottom-right facet (mystic lavender) -->
+  <path d="M 256 256 L 390 256 C 302 280 262 326 256 390 Z" fill="#A994FF" />
+  <!-- Bottom-left facet (periwinkle) -->
+  <path d="M 256 256 L 122 256 C 210 280 250 326 256 390 Z" fill="#8DA4F7" />
+
+  <!-- Central arcane eye / compass core -->
+  <path d="M 256 226 L 286 256 L 256 286 L 226 256 Z" fill="#12141B" />
+  <circle cx="256" cy="256" r="14" fill="#FAF9F6" />
+  <circle cx="256" cy="256" r="6" fill="#12141B" />
+
+  <!-- Diagonal mystic orbit (front arc sweeping in front of star) -->
+  <g transform="rotate(-28 256 256)">
+    <path d="M 436 256 A 180 68 0 0 1 76 256" fill="none" stroke="url(#orbitGrad)" stroke-width="11" stroke-linecap="round" />
+    <!-- Bright pearl riding the front orbit -->
+    <circle cx="332" cy="318" r="10" fill="#FAF9F6" />
+  </g>
+</svg>
