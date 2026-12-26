@@ -152,11 +152,8 @@ function renderFeatured() {
         <p class="card-desc">${app.subtitle}</p>
       </div>
       <div class="card-peek">
-        <div class="tag-row">
-          ${app.tags.map(t => `<span class="tag-chip">${t}</span>`).join('')}
-        </div>
-        <span class="repo-link" role="link" tabindex="0" data-repo-url="${app.repo}" aria-label="${app.name} GitHub repository">
-          ${GITHUB_SVG}<span>Repo</span>
+        <span class="repo-link" role="link" tabindex="0" data-repo-url="${app.repo}" aria-label="${app.name} GitHub repository" title="GitHub">
+          ${GITHUB_SVG}
         </span>
       </div>
     </a>
@@ -300,7 +297,7 @@ function probeStatuses() {
         completed++;
         if (completed === 4 && onlineCount > 0) {
           const summary = document.getElementById('liveSummaryText');
-          if (summary) summary.textContent = `${onlineCount}/4 core online`;
+          if (summary) summary.textContent = `${onlineCount}/4 online`;
         }
       });
   });
@@ -327,7 +324,6 @@ function renderPaletteResults() {
         <div class="pal-name">${app.name}</div>
         <div class="pal-desc">${app.subtitle}</div>
       </span>
-      <span class="pal-badge">${app.tier === 'featured' ? 'CORE' : 'LIVE'}</span>
     </a>
   `).join('');
 

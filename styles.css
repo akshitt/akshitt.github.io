@@ -146,8 +146,8 @@ body.dock-hidden {
   color: var(--ink);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 0.94rem;
-  letter-spacing: 0.06em;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
 }
 
 .brand-slash {
@@ -680,55 +680,38 @@ body.dock-hidden {
   color: var(--ink-muted);
 }
 
-/* Bento Peek micro-status bar */
+/* Minimal bottom GitHub link row */
 .card-peek {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 20px;
-  padding-top: 14px;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
-  transform: translateY(4px);
-  opacity: 0.82;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  opacity: 0.78;
+  transition: opacity 0.24s ease;
 }
 
 .app-card:hover .card-peek,
 .app-card:focus-visible .card-peek {
-  transform: translateY(0);
   opacity: 1;
-}
-
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag-chip {
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  letter-spacing: 0.01em;
 }
 
 .repo-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   color: var(--ink-faint);
   text-decoration: none;
-  padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: 999px;
   transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.repo-link svg {
+  width: 16px;
+  height: 16px;
 }
 
 .repo-link:hover {

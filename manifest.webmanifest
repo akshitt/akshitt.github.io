@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Gemini Subscription Vasool",
-  "short_name": "Gemini Vasool",
-  "description": "PYQ Vault, CA Vault, MP Prelims, CineSpace, and more web apps built with Gemini.",
+  "name": "Gemini Vasooli",
+  "short_name": "Gemini Vasooli",
+  "description": "PYQ Vault, CA Vault, MP Prelims, CineSpace, and more web apps.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
