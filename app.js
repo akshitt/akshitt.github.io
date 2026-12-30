@@ -77,8 +77,20 @@ const APPS = [
     tags: ['Fire TV', 'Android', 'Launcher']
   },
   {
-    id: 'trace-journal',
+    id: 'omnicontrol',
     index: '07',
+    tier: 'featured',
+    name: 'OmniControl',
+    subtitle: 'Universal Bluetooth trackpad, voice mic, keyboard & video remote for Windows.',
+    url: 'https://github.com/akshitt/OmniControl',
+    repo: 'https://github.com/akshitt/OmniControl',
+    icon: './assets/icons/omnicontrol.png',
+    accent: '#E6C16C',
+    tags: ['Windows', 'Android', 'Wear OS', 'Bluetooth']
+  },
+  {
+    id: 'trace-journal',
+    index: '08',
     tier: 'secondary',
     name: 'Trace Journal',
     subtitle: 'Quiet weekly reflection and personal log workspace.',
@@ -90,7 +102,7 @@ const APPS = [
   },
   {
     id: 'ujjayini-3d',
-    index: '08',
+    index: '09',
     tier: 'secondary',
     name: 'Ujjayani Simulator',
     subtitle: 'Playable Three.js slice of ancient Avanti (c. 500 BCE).',
@@ -102,27 +114,15 @@ const APPS = [
   },
   {
     id: 'firewatch',
-    index: '09',
+    index: '10',
     tier: 'secondary',
     name: 'FireWatch Remote',
     subtitle: 'Galaxy Watch touchpad & D-Pad remote for Amazon Fire TV.',
     url: 'https://github.com/akshitt/FireWatch',
     repo: 'https://github.com/akshitt/FireWatch',
     accent: '#FB923C',
-    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3"></path><path d="M9 18v3h6v-3"></path><circle cx="12" cy="12" r="1.5"></circle></svg>',
+    glyph: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="3"></rect><path d="M9 6V3h6v3"></path><path d="M9 18v3h6v3"></path><circle cx="12" cy="12" r="1.5"></circle></svg>',
     tags: ['Wear OS', 'Galaxy Watch', 'Fire TV']
-  },
-  {
-    id: 'omnicontrol',
-    index: '10',
-    tier: 'secondary',
-    name: 'OmniControl',
-    subtitle: 'Universal Bluetooth trackpad, voice mic, keyboard & video remote for Windows.',
-    url: 'https://github.com/akshitt/OmniControl',
-    repo: 'https://github.com/akshitt/OmniControl',
-    icon: './assets/icons/omnicontrol.png',
-    accent: '#E6C16C',
-    tags: ['Windows', 'Android', 'Wear OS', 'Bluetooth']
   }
 ];
 
