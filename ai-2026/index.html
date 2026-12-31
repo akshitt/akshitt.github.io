@@ -612,7 +612,286 @@
     .jewel-tile.active .active-pill-dot { display: inline-block; }
 
     /* ============================================================
-       SLIDE 06: SKILLS — EDITORIAL + BRASS PHONE
+       SLIDE 06: PROMPTS — 3D FLIP FLASHCARDS (WRONG VS RIGHT)
+       ============================================================ */
+    .prompt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .pcard {
+      perspective: 1400px;
+      cursor: pointer;
+      outline: none;
+      border-radius: var(--radius-xl);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pcard:focus-visible .pcard-face {
+      box-shadow: 0 0 0 3px var(--royal-blue), var(--shadow);
+    }
+    .pcard-inner {
+      display: grid;
+      grid-template-areas: "face";
+      width: 100%;
+      height: 100%;
+      min-height: clamp(340px, 44vh, 405px);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-regal);
+    }
+    .pcard.is-flipped .pcard-inner {
+      transform: rotateY(180deg);
+    }
+    .pcard-face {
+      grid-area: face;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1.5px solid var(--brass-inner);
+      box-shadow: var(--shadow);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pcard-face::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: calc(var(--radius-xl) - 5px);
+      border: 1px solid rgba(197, 140, 38, 0.22);
+      pointer-events: none;
+    }
+    .pcard-front { z-index: 2; }
+    .pcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(165deg, #fffdf9 0%, #f5fbf9 100%);
+      border-color: rgba(15, 118, 110, 0.34);
+    }
+    .pcard.is-flipped .pcard-front { pointer-events: none; }
+    .pcard:not(.is-flipped) .pcard-back { pointer-events: none; }
+
+    /* Top accent bar per card */
+    .pcard-stripe {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .pc-rose .pcard-stripe { background: linear-gradient(90deg, var(--terracotta), var(--rose)); }
+    .pc-royal .pcard-stripe { background: linear-gradient(90deg, var(--royal-blue), var(--brass)); }
+    .pc-teal .pcard-stripe { background: linear-gradient(90deg, var(--peacock), #14b8a6); }
+
+    .pcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .pcard-num {
+      font-family: var(--font-en);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.04em;
+    }
+    .pc-rose .pcard-num { background: var(--rose-soft); color: #9f2f4d; }
+    .pc-royal .pcard-num { background: var(--blue-soft); color: var(--royal-blue-deep); }
+    .pc-teal .pcard-num { background: var(--teal-soft); color: #0f5f58; }
+
+    .pcard-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .pcard-state svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .state-wrong { background: var(--rose-soft); color: #9f2f4d; border: 1px solid rgba(200, 90, 119, 0.35); }
+    .state-right { background: var(--teal-soft); color: #0f5f58; border: 1px solid rgba(15, 118, 110, 0.35); }
+
+    .pcard-rule {
+      position: relative;
+      z-index: 1;
+    }
+    .pcard-rule h3 {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: 1.24rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .pcard-rule span {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-hi);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pcard-quote {
+      position: relative;
+      z-index: 1;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-family: var(--font-body);
+      line-height: 1.46;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .quote-wrong {
+      background: #fdf2f3;
+      border: 1.2px dashed rgba(200, 90, 119, 0.55);
+      color: #6b2337;
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+    .quote-wrong .q-note {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #8f4758;
+      line-height: 1.38;
+      margin-top: 4px;
+    }
+    .quote-right {
+      background: #edf8f6;
+      border: 1.2px solid rgba(15, 118, 110, 0.36);
+      color: #133b37;
+      font-size: 0.88rem;
+      font-weight: 600;
+      justify-content: flex-start;
+    }
+
+    .pcard-why {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-hi);
+      font-size: 0.83rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border-left: 3px solid var(--brass);
+    }
+    .pcard-why strong { color: var(--ink); }
+
+    .pcard-foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(130, 80, 60, 0.2);
+      margin-top: auto;
+    }
+    .pcard-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-hi);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
+    .pcard-cta svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-regal); }
+    .pcard:hover .pcard-cta svg { transform: rotate(180deg); }
+    .pcard-back .pcard-cta { color: var(--ink-muted); font-size: 0.78rem; }
+    .pcard-copy-btn {
+      padding: 5px 11px;
+      font-size: 11.5px;
+      gap: 5px;
+    }
+    .pcard-copy-btn svg { width: 12px; height: 12px; }
+
+    /* Bottom Formula Strip + Flip All Bar */
+    .prompt-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1.2px solid var(--brass-line);
+      box-shadow: 0 12px 28px -22px rgba(84, 38, 14, 0.35);
+    }
+    .formula-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .f-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-label);
+      margin-right: 4px;
+    }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid rgba(197, 140, 38, 0.38);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .f-chip small {
+      font-family: var(--font-hi);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .f-plus {
+      font-weight: 800;
+      color: var(--brass);
+      font-size: 0.95rem;
+    }
+    .flip-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.2px solid var(--brass-line);
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-regal), opacity 0.2s;
+      white-space: nowrap;
+    }
+    .flip-all-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .flip-all-btn svg { width: 14px; height: 14px; }
+
+    /* ============================================================
+       SLIDE 07: SKILLS — EDITORIAL + BRASS PHONE
        ============================================================ */
     .skills-spread { display: grid; grid-template-columns: 1.18fr 0.78fr; gap: 24px; align-items: center; }
     .skill-list { display: flex; flex-direction: column; gap: 8px; }
@@ -666,7 +945,7 @@
     .ph-item strong { color: #231917; display: block; font-size: 12px; }
 
     /* ============================================================
-       SLIDE 07, 08, 09 SPREADS
+       SLIDE 08, 08, 09 SPREADS
        ============================================================ */
     .kosh-spread { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; align-items: stretch; }
     .songs-stage { display: grid; grid-template-columns: 1.24fr 0.78fr; gap: 22px; align-items: stretch; }
@@ -695,7 +974,7 @@
     .safe-item p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.42; }
 
     /* ============================================================
-       SLIDE 10: HYPOTHETICAL ALTERNATING TIMELINE (2000–2020)
+       SLIDE 11: HYPOTHETICAL ALTERNATING TIMELINE (2000–2020)
        ============================================================ */
     .alt-tl {
       position: relative;
@@ -822,6 +1101,10 @@
     }
 
     @media (max-height: 760px) {
+      .pcard-inner { min-height: 300px; }
+      .pcard-face { padding: 17px 16px 14px; gap: 10px; }
+      .quote-right { font-size: 0.82rem; }
+      .prompt-bottom-bar { padding: 9px 14px; }
       .slide { padding: 58px 62px 46px 54px; }
       .slide-inner { gap: clamp(14px, 2.2vh, 20px); max-height: calc(100dvh - 104px); }
       h1.stage-title, h2.stage-title { font-size: clamp(1.75rem, 2.8vw, 2.45rem); }
@@ -839,6 +1122,8 @@
       .alt-tl { min-height: 295px; }
     }
     @media (max-width: 1080px) {
+      .prompt-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pcard-inner { min-height: 320px; }
       .pillars-4, .logo-grid-6, .brand-spread, .safe-list { grid-template-columns: repeat(2, 1fr); }
       .models-top, .poster-split, .mag-spread, .nb-stage, .skills-spread, .kosh-spread, .songs-stage, .safe-spread { grid-template-columns: 1fr; }
       .vs-seal { display: none; }
@@ -849,6 +1134,16 @@
       .alt-tl { min-height: 290px; }
     }
     @media (max-width: 760px) {
+      .prompt-cards-grid { grid-template-columns: 1fr; gap: 14px; }
+      .pcard-inner { min-height: 295px; }
+      .pcard-face { padding: 18px 16px 15px; gap: 10px; }
+      .pcard-rule h3 { font-size: 1.14rem; }
+      .quote-wrong { font-size: 0.98rem; }
+      .quote-right { font-size: 0.85rem; }
+      .prompt-bottom-bar { padding: 12px 13px; gap: 10px; }
+      .formula-strip { gap: 6px; }
+      .f-chip { font-size: 0.76rem; padding: 4px 9px; }
+      .flip-all-btn { width: 100%; justify-content: center; }
       html, body { font-size: calc(14px * var(--font-scale)); }
       #deck { scroll-snap-type: y proximity; }
       .slide {
@@ -933,6 +1228,9 @@
       .tl-card .tl-city { font-size: 1.28rem; }
     }
     @media (max-height: 540px) and (orientation: landscape) {
+      .prompt-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .pcard-inner { min-height: 280px; }
+      .pcard-face { padding: 14px 13px 12px; gap: 8px; }
       #deck { scroll-snap-type: y proximity; }
       .slide { height: auto; min-height: 100dvh; overflow: visible; padding: 62px 54px 26px 40px; }
       .slide-inner { max-height: none; gap: 12px; }
@@ -1315,9 +1613,208 @@
     </section>
 
     <!-- ============================================================
-         SLIDE 06: SKILLS — 5 MUMBAI LAYPERSON SKILLS + LIVE PHONE
+         SLIDE 06: PROMPTS — 3D FLIP FLASHCARDS (RIGHT VS WRONG)
          ============================================================ -->
-    <section class="slide" data-index="6" data-title="Skills">
+    <section class="slide" data-index="6" data-title="Prompts">
+      <div class="slide-inner">
+        <header class="slide-head reveal">
+          <div>
+            <div class="eyebrow">Prompts · Quick Tips</div>
+            <h2 class="stage-title"><span class="hi-display">Prompts पे टिप्पणियाँ</span></h2>
+            <p class="stage-sub">सही सवाल पूछें तो AI सलाहकार से smart सहायक बन जाता है — card पर tap करके सही तरीका देखें.</p>
+          </div>
+        </header>
+
+        <div class="prompt-cards-grid reveal d1" id="prompt-cards-grid">
+          <!-- Card 01 -->
+          <div class="pcard pc-rose" role="button" tabindex="0" aria-pressed="false" aria-label="Card 1: Context, Role and Goal. Tap to flip.">
+            <div class="pcard-inner">
+              <div class="pcard-face pcard-front">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">01</span>
+                  <span class="pcard-state state-wrong">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    गलत
+                  </span>
+                </div>
+                <div class="pcard-rule">
+                  <h3>Context + Role + Goal</h3>
+                  <span>कौन / क्या / क्यों — पूरा संदर्भ दें</span>
+                </div>
+                <div class="pcard-quote quote-wrong">
+                  “Jaipur trip plan bana do.”
+                  <span class="q-note">अधूरा सवाल → न बजट पता, न लोग, न खाना, न रफ़्तार।</span>
+                </div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    देखें सही तरीका
+                  </span>
+                </div>
+              </div>
+
+              <div class="pcard-face pcard-back">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">01</span>
+                  <span class="pcard-state state-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    सही
+                  </span>
+                </div>
+                <div class="pcard-quote quote-right">
+                  “Tum ek local family travel planner ho. Mumbai se 4 log (2 senior citizens, pure veg) 3 din Jaipur aa rahe hain. Budget ₹25,000 (flight chhodkar), slow pace, subah mandir aur shaam sightseeing.”
+                </div>
+                <div class="pcard-why"><strong>क्यों काम किया:</strong> AI को बता दिया कौन जा रहा है, बजट, खाना और रफ़्तार — अब सीधा काम का plan मिलेगा.</div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/></svg>
+                    वापस देखें
+                  </span>
+                  <button type="button" class="copy-pill pcard-copy-btn" data-copy-prompt="p-tip-1" aria-label="Copy right prompt 1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="pcard pc-royal" role="button" tabindex="0" aria-pressed="false" aria-label="Card 2: Format and Constraints. Tap to flip.">
+            <div class="pcard-inner">
+              <div class="pcard-face pcard-front">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">02</span>
+                  <span class="pcard-state state-wrong">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    गलत
+                  </span>
+                </div>
+                <div class="pcard-rule">
+                  <h3>Format + Constraints</h3>
+                  <span>Table / HTML / words की सीमा तय करें</span>
+                </div>
+                <div class="pcard-quote quote-wrong">
+                  “Is medical report ko samjhao.”
+                  <span class="q-note">कोई format नहीं → लंबा कठिन paragraph आ जाता है।</span>
+                </div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    देखें सही तरीका
+                  </span>
+                </div>
+              </div>
+
+              <div class="pcard-face pcard-back">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">02</span>
+                  <span class="pcard-state state-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    सही
+                  </span>
+                </div>
+                <div class="pcard-quote quote-right">
+                  “Is blood report PDF ko simple Hindi-English table mein samjhao: Test | Value | Normal Range | Status. Medical jargon mat use karo. End mein doctor se poochhne ke 5 short sawaal bullet points mein do (max 150 words).”
+                </div>
+                <div class="pcard-why"><strong>क्यों काम किया:</strong> Output format (table + bullets) और word limit देने से जवाब पढ़ने व समझने में तुरंत आसान बनता है.</div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/></svg>
+                    वापस देखें
+                  </span>
+                  <button type="button" class="copy-pill pcard-copy-btn" data-copy-prompt="p-tip-2" aria-label="Copy right prompt 2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="pcard pc-teal" role="button" tabindex="0" aria-pressed="false" aria-label="Card 3: Iterate and Verify. Tap to flip.">
+            <div class="pcard-inner">
+              <div class="pcard-face pcard-front">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">03</span>
+                  <span class="pcard-state state-wrong">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    गलत
+                  </span>
+                </div>
+                <div class="pcard-rule">
+                  <h3>Iterate &amp; Verify</h3>
+                  <span>सवाल पूछने दो और जवाब double-check कराओ</span>
+                </div>
+                <div class="pcard-quote quote-wrong">
+                  “Mera monthly budget bana do.”
+                  <span class="q-note">अंदाज़े से बने जवाब → गलत खर्च व math की चूक का डर।</span>
+                </div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                    देखें सही तरीका
+                  </span>
+                </div>
+              </div>
+
+              <div class="pcard-face pcard-back">
+                <div class="pcard-stripe"></div>
+                <div class="pcard-top">
+                  <span class="pcard-num">03</span>
+                  <span class="pcard-state state-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    सही
+                  </span>
+                </div>
+                <div class="pcard-quote quote-right">
+                  “₹60,000 salary se 4 logon ka Mumbai ghar-kharch aur ration list banao. Agar koi info missing ho to pehle mujhse 3 sawaal poocho. Final table dene se pehle total math aur assumptions double-check karo.”
+                </div>
+                <div class="pcard-why"><strong>क्यों काम किया:</strong> पहली बार में perfect होना ज़रूरी नहीं — AI से सवाल पूछने और हिसाब जाँचने को कहो.</div>
+                <div class="pcard-foot">
+                  <span class="pcard-cta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 3v6h6"/></svg>
+                    वापस देखें
+                  </span>
+                  <button type="button" class="copy-pill pcard-copy-btn" data-copy-prompt="p-tip-3" aria-label="Copy right prompt 3">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-bottom-bar reveal d2">
+          <div class="formula-strip" aria-label="Golden prompt formula">
+            <span class="f-label">Formula</span>
+            <span class="f-chip">Role <small>कौन</small></span>
+            <span class="f-plus">+</span>
+            <span class="f-chip">Context <small>क्या / क्यों</small></span>
+            <span class="f-plus">+</span>
+            <span class="f-chip">Format <small>कैसा output</small></span>
+            <span class="f-plus">+</span>
+            <span class="f-chip">Verify <small>जाँचें</small></span>
+          </div>
+          <button type="button" class="flip-all-btn" id="flip-all-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span id="flip-all-label">Flip All</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 07: SKILLS — 5 MUMBAI LAYPERSON SKILLS + LIVE PHONE
+         ============================================================ -->
+    <section class="slide" data-index="7" data-title="Skills">
       <div class="slide-inner">
         <header class="slide-head reveal">
           <div>
@@ -1368,9 +1865,9 @@
     </section>
 
     <!-- ============================================================
-         SLIDE 07: NOTEBOOK — SHASTRA KOSH
+         SLIDE 08: NOTEBOOK — SHASTRA KOSH
          ============================================================ -->
-    <section class="slide" data-index="7" data-title="शास्त्र कोष">
+    <section class="slide" data-index="8" data-title="शास्त्र कोष">
       <div class="slide-inner">
         <header class="slide-head reveal">
           <div>
@@ -1408,9 +1905,9 @@
     </section>
 
     <!-- ============================================================
-         SLIDE 08: AGENTIC WORK — 100 SONGS
+         SLIDE 09: AGENTIC WORK — 100 SONGS
          ============================================================ -->
-    <section class="slide" data-index="8" data-title="Agentic Work">
+    <section class="slide" data-index="9" data-title="Agentic Work">
       <div class="slide-inner">
         <header class="slide-head reveal">
           <div>
@@ -1448,9 +1945,9 @@
     </section>
 
     <!-- ============================================================
-         SLIDE 09: SAFETY SHIELD (सावधान रहें)
+         SLIDE 10: SAFETY SHIELD (सावधान रहें)
          ============================================================ -->
-    <section class="slide" data-index="9" data-title="सावधान रहें">
+    <section class="slide" data-index="10" data-title="सावधान रहें">
       <div class="slide-inner">
         <header class="slide-head reveal">
           <div>
@@ -1475,9 +1972,9 @@
     </section>
 
     <!-- ============================================================
-         SLIDE 10: HOMEWORK FINALE + CELEBRATORY PETALS
+         SLIDE 11: HOMEWORK FINALE + CELEBRATORY PETALS
          ============================================================ -->
-    <section class="slide" data-index="10" data-title="Homework">
+    <section class="slide" data-index="11" data-title="Homework">
       <div class="petals" id="petals" aria-hidden="true"></div>
       <div class="slide-inner">
         <header class="slide-head reveal">
@@ -1737,6 +2234,9 @@
         'p-festival': { title: 'Skills · Festival & Pooja Planner HTML', text: `घर में गणपति / दिवाली या 20 मेहमानों की दावत के लिए एक standalone, mobile-friendly HTML Planner बनाओ:\n- पूजा सामग्री की पूरी टिक करने योग्य सूची\n- आसान शाकाहारी menu और समय-सारिणी\n- सफ़ाई, सजावट और budget की 1-screen checklist` },
         'p-kosh': { title: 'Notebook · शास्त्र कोष', text: `सिर्फ़ upload किए गए प्रामाणिक हिंदू शास्त्र PDFs (गीता, रामायण, महाभारत, उपनिषद) से ही जवाब दो।\nहर जवाब के साथ सही ग्रंथ, अध्याय और श्लोक संख्या लिखो। बाहरी internet blogs बिल्कुल उपयोग मत करो।` },
         'p-songs': { title: 'Agentic Work · 100 Songs PDF → HTML', text: `100_Songs_List.pdf पढ़कर 4 parallel agents चलाओ जो हर गाने के लिए:\n1. Official OG YouTube music video link खोजें\n2. सबसे लोकप्रिय साफ़ karaoke link खोजें\n3. English-script lyrics को एक popup modal में रखें\n4. दौर, गायक, मूड और अंताक्षरी के वर्ग सुझाएँ\n\nOutput: एक sleek, searchable 100_Songs_Karaoke.html file.` },
+        'p-tip-1': { title: 'Tip 01 · Context + Role + Goal', text: `Tum ek local family travel planner ho. Mumbai se 4 log (2 senior citizens, pure veg) 3 din Jaipur aa rahe hain. Budget ₹25,000 (flight chhodkar), slow pace, subah mandir aur shaam sightseeing.` },
+        'p-tip-2': { title: 'Tip 02 · Format + Constraints', text: `Is blood report PDF ko simple Hindi-English table mein samjhao: Test | Value | Normal Range | Status. Medical jargon mat use karo. End mein doctor se poochhne ke 5 short sawaal bullet points mein do (max 150 words).` },
+        'p-tip-3': { title: 'Tip 03 · Iterate & Verify', text: `₹60,000 salary se 4 logon ka Mumbai ghar-kharch aur ration list banao. Agar koi info missing ho to pehle mujhse 3 sawaal poocho. Final table dene se pehle total math aur assumptions double-check karo.` },
         'p-site': { title: 'Homework · Personal Site Timeline', text: `मेरे लिए एक सुंदर, mobile-friendly single-file Personal Website HTML बनाओ जिसमें ऊपर-नीचे (alternating) horizontal "कब कहाँ रहे" timeline (2000–2020) हो:\n- 2000–2005: [शहर 1]\n- 2005–2010: [शहर 2]\n- 2010–2015: [शहर 3]\n- 2015–2020: [शहर 4]\nहर शहर clickable हो और उसमें 2 पंक्तियों की यादें हों।` }
       };
       async function copyText(txt) {
@@ -1751,7 +2251,7 @@
       pmBg.addEventListener('click', (e) => { if (e.target === pmBg) closePromptModal(); });
       document.addEventListener('click', (e) => {
         const cb = e.target.closest('[data-copy-prompt]');
-        if (cb && PROMPTS[cb.dataset.copyPrompt]) { copyText(PROMPTS[cb.dataset.copyPrompt].text); return; }
+        if (cb && PROMPTS[cb.dataset.copyPrompt]) { e.stopPropagation(); copyText(PROMPTS[cb.dataset.copyPrompt].text); return; }
         const pb = e.target.closest('[data-preview-prompt]');
         if (pb) openPromptModal(pb.dataset.previewPrompt);
       });
@@ -1770,7 +2270,7 @@
         });
       });
 
-      /* Slide 06: 5 Interactive Mumbai Skills & Live Phone Preview */
+      /* Slide 07: 5 Interactive Mumbai Skills & Live Phone Preview */
       const SKILL_DATA = {
         travel: {
           bar: 'Travel Guide · Mobile HTML',
@@ -1830,12 +2330,51 @@
       setSkillTab('travel');
       document.querySelectorAll('#skill-list .skill-row').forEach(b => b.addEventListener('click', () => setSkillTab(b.dataset.skillTab)));
 
-      /* Slide 10: Stay Timeline */
+      /* Slide 11: Stay Timeline */
       document.querySelectorAll('.tl-card').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tl-card').forEach(n => n.classList.toggle('active', n === btn));
         });
       });
+
+      /* Slide 06: Prompt Flashcards Flip Controller */
+      const pCards = Array.from(document.querySelectorAll('#prompt-cards-grid .pcard'));
+      const flipAllBtn = document.getElementById('flip-all-btn');
+      const flipAllLabel = document.getElementById('flip-all-label');
+      function syncFlipAllBtn() {
+        if (!flipAllBtn || !flipAllLabel) return;
+        const allFlipped = pCards.length > 0 && pCards.every(c => c.classList.contains('is-flipped'));
+        flipAllLabel.textContent = allFlipped ? 'Reset All' : 'Flip All';
+        flipAllBtn.setAttribute('aria-pressed', String(allFlipped));
+      }
+      function toggleCard(card, force) {
+        const next = typeof force === 'boolean' ? force : !card.classList.contains('is-flipped');
+        card.classList.toggle('is-flipped', next);
+        card.setAttribute('aria-pressed', String(next));
+      }
+      pCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.pcard-copy-btn')) return;
+          toggleCard(card);
+          syncFlipAllBtn();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('.pcard-copy-btn')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCard(card);
+            syncFlipAllBtn();
+          }
+        });
+      });
+      if (flipAllBtn) {
+        flipAllBtn.addEventListener('click', () => {
+          const allFlipped = pCards.every(c => c.classList.contains('is-flipped'));
+          pCards.forEach(c => toggleCard(c, !allFlipped));
+          syncFlipAllBtn();
+        });
+      }
     })();
   </script>
 </body>
