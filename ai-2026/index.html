@@ -175,8 +175,8 @@
       scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      padding: 86px 70px 30px 64px;
+      justify-content: center;
+      padding: 64px 70px 64px 64px;
       overflow: hidden;
     }
 
@@ -188,8 +188,8 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 26px;
-      max-height: calc(100dvh - 116px);
+      gap: clamp(22px, 3vh, 34px);
+      max-height: calc(100dvh - 128px);
     }
 
     .slide .reveal {
@@ -403,9 +403,10 @@
     .pillars-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .pillar {
       position: relative;
-      padding: 24px 20px 20px;
+      padding: 28px 22px 26px;
       border-radius: var(--radius-xl);
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 18px;
+      min-height: clamp(360px, 48vh, 420px);
       border: 1.5px solid var(--brass-inner);
       box-shadow: var(--shadow);
       transition: transform 220ms var(--ease-regal), border-color 220ms ease;
@@ -456,8 +457,8 @@
       line-height: 1.4;
       opacity: 0.92;
     }
-    .pillar ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .pillar li { font-size: 0.9rem; line-height: 1.38; padding-top: 9px; border-top: 1px dashed rgba(130, 80, 60, 0.22); }
+    .pillar ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-rows: repeat(3, 1fr); flex: 1; gap: 10px; }
+    .pillar li { font-size: 0.9rem; line-height: 1.4; padding-top: 12px; border-top: 1px dashed rgba(130, 80, 60, 0.22); }
     .p-royal li { border-top-color: rgba(255, 250, 242, 0.22); color: #e8eefc; }
     .pillar li strong { display: block; font-size: 0.95rem; margin-bottom: 1px; }
     .p-logo-chip {
@@ -506,8 +507,8 @@
       border: 1.5px solid var(--brass);
       box-shadow: var(--shadow);
     }
-    .ps-left { background: var(--rose-soft); padding: 28px 34px 28px 30px; display: flex; flex-direction: column; gap: 14px; }
-    .ps-right { background: linear-gradient(150deg, #1e3a8a, #13224f); color: #fffaf2; padding: 28px 30px 28px 38px; display: flex; flex-direction: column; gap: 14px; }
+    .ps-left { background: var(--rose-soft); padding: 32px 34px 32px 30px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .ps-right { background: linear-gradient(150deg, #1e3a8a, #13224f); color: #fffaf2; padding: 32px 30px 32px 38px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
     .vs-seal {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
       width: 58px; height: 58px; border-radius: 50%;
@@ -530,7 +531,7 @@
        SLIDE 03: MAGAZINE SPREAD (SCHEDULES)
        ============================================================ */
     .mag-spread { display: grid; grid-template-columns: 0.92fr 1.18fr; gap: 22px; align-items: stretch; }
-    .art-framed { position: relative; min-height: 270px; max-height: 365px; }
+    .art-framed { position: relative; min-height: clamp(300px, 44vh, 390px); max-height: 410px; }
     .art-framed img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gold-stamp {
       position: absolute; bottom: 16px; left: 16px;
@@ -580,15 +581,15 @@
     .conn-stage { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
     .logo-grid-6 {
       width: 100%;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
     }
     .jewel-tile {
       position: relative;
-      padding: 24px 20px 20px;
+      padding: 30px 22px 28px;
       border-radius: var(--radius-xl);
       background: var(--surface);
       border: 1.5px solid var(--brass-inner);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 11px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 13px;
       box-shadow: var(--shadow);
       transition: transform 220ms var(--ease-regal), border-color 220ms ease, background 220ms ease;
     }
@@ -676,8 +677,8 @@
     }
     .big-stat-headline .s-old { font-family: var(--font-en); font-variant-numeric: lining-nums tabular-nums; font-size: 1.65rem; font-weight: 700; color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--rose); }
     .big-stat-headline .s-new { font-family: var(--font-en); font-variant-numeric: lining-nums tabular-nums; font-size: 2.2rem; font-weight: 800; color: var(--peacock); }
-    .agent-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .agent-tile { padding: 16px 18px; border-radius: var(--radius-lg); border: 1px solid var(--brass-inner); background: var(--surface); box-shadow: var(--shadow); }
+    .agent-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .agent-tile { padding: 20px 20px; border-radius: var(--radius-lg); border: 1px solid var(--brass-inner); background: var(--surface); box-shadow: var(--shadow); }
     .agent-tile .an { font-family: var(--font-en); font-variant-numeric: lining-nums tabular-nums; font-size: 1.4rem; font-weight: 800; color: var(--terracotta); }
     .agent-tile h4 { margin: 2px 0 3px; font-family: var(--font-en); font-size: 1.12rem; }
     .agent-tile p { margin: 0; font-size: 0.87rem; color: var(--ink-soft); }
@@ -686,10 +687,11 @@
     .cite-seal { display: inline-flex; padding: 5px 12px; border-radius: var(--radius-pill); background: var(--teal-soft); border: 1px solid var(--peacock); color: var(--peacock); font-size: 12px; font-weight: 700; }
 
     .safe-spread { display: grid; grid-template-columns: 0.78fr 1.24fr; gap: 22px; align-items: stretch; }
-    .safe-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .safe-item { padding: 20px; border-radius: var(--radius-lg); background: var(--surface); border: 1.2px solid var(--brass-inner); box-shadow: var(--shadow); }
+    .safe-spread .art-framed { min-height: clamp(320px, 48vh, 410px); max-height: 420px; }
+    .safe-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .safe-item { padding: 24px 22px; border-radius: var(--radius-lg); background: var(--surface); border: 1.2px solid var(--brass-inner); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .safe-item .sn { font-family: var(--font-en); font-variant-numeric: lining-nums tabular-nums; font-size: 2rem; font-weight: 800; line-height: 1; color: var(--rose); }
-    .safe-item h3 { margin: 6px 0 4px; font-family: var(--font-en); font-size: 1.2rem; }
+    .safe-item h3 { margin: 2px 0 2px; font-family: var(--font-en); font-size: 1.22rem; }
     .safe-item p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.42; }
 
     /* ============================================================
@@ -703,7 +705,7 @@
       gap: 0 22px;
       align-items: center;
       padding: 6px 8px;
-      min-height: 310px;
+      min-height: clamp(350px, 49vh, 420px);
     }
     .alt-tl::before {
       content: "";
@@ -820,16 +822,21 @@
     }
 
     @media (max-height: 760px) {
-      .slide { padding: 66px 62px 22px 54px; }
-      .slide-inner { gap: 14px; max-height: calc(100dvh - 88px); }
+      .slide { padding: 58px 62px 46px 54px; }
+      .slide-inner { gap: clamp(14px, 2.2vh, 20px); max-height: calc(100dvh - 104px); }
       h1.stage-title, h2.stage-title { font-size: clamp(1.75rem, 2.8vw, 2.45rem); }
-      .pillar { padding: 16px 15px; gap: 9px; }
+      .pillar { padding: 18px 16px; gap: 11px; min-height: 0; }
+      .pillar ul { display: flex; flex-direction: column; gap: 11px; flex: 0 0 auto; justify-content: flex-start; }
+      .pillar li { padding-top: 9px; }
       .ba-wrap { max-height: 325px; }
-      .art-framed { max-height: 295px; min-height: 215px; }
+      .art-framed { max-height: 315px; min-height: 245px; }
+      .safe-spread .art-framed { min-height: 265px; max-height: 330px; }
+      .safe-item { padding: 18px 18px; }
       .hw-panorama { height: 120px; }
-      .jewel-tile { padding: 15px 14px; gap: 7px; }
+      .jewel-tile { padding: 18px 15px; gap: 9px; }
       .jewel-logo-wrap { width: 58px; height: 58px; }
       .phone-screen { min-height: 280px; }
+      .alt-tl { min-height: 295px; }
     }
     @media (max-width: 1080px) {
       .pillars-4, .logo-grid-6, .brand-spread, .safe-list { grid-template-columns: repeat(2, 1fr); }
@@ -860,7 +867,9 @@
       h1.stage-title, h2.stage-title { font-size: clamp(1.55rem, 6.2vw, 2.05rem); line-height: 1.18; }
       .stage-sub { font-size: 0.94rem; }
       .pillars-4, .brand-spread, .bp-pair, .agent-grid-4, .safe-list { grid-template-columns: 1fr; }
-      .pillar { padding: 18px 16px; gap: 10px; }
+      .pillar { padding: 18px 16px; gap: 10px; min-height: 0; }
+      .pillar ul { display: flex; flex-direction: column; flex: 0 0 auto; justify-content: flex-start; gap: 10px; }
+      .safe-spread .art-framed { min-height: 190px; max-height: 240px; }
       .pillar .yr { font-size: 1.95rem; }
       .open-stats { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
       .ostat .big { font-size: 1.45rem; }
