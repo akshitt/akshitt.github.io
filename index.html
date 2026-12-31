@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
   <script>
@@ -40,6 +40,23 @@
   <div class="twilight-sky" aria-hidden="true"></div>
   <!-- Subtle architectural dot-grid canvas -->
   <div class="dot-grid" aria-hidden="true"></div>
+  <!-- Subtle rotating mandala corner medallions -->
+  <div class="mandala-layer" aria-hidden="true">
+    <svg class="mandala tl" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="100" cy="100" r="92"></circle>
+      <circle cx="100" cy="100" r="76" stroke-dasharray="3 4"></circle>
+      <circle cx="100" cy="100" r="54"></circle>
+      <circle cx="100" cy="100" r="26"></circle>
+      <g id="hubMandala1"></g>
+    </svg>
+    <svg class="mandala br" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.9">
+      <circle cx="100" cy="100" r="92"></circle>
+      <circle cx="100" cy="100" r="74" stroke-dasharray="2 4"></circle>
+      <circle cx="100" cy="100" r="50"></circle>
+      <circle cx="100" cy="100" r="22"></circle>
+      <g id="hubMandala2"></g>
+    </svg>
+  </div>
   <!-- Launch ripple overlay -->
   <div class="launch-ripple" id="launchRipple" aria-hidden="true"></div>
 
@@ -125,8 +142,11 @@
     </header>
 
     <main>
-      <!-- Featured 4 Single-Row Swiss Grid -->
-      <section class="section-block" aria-labelledby="featuredLabel">
+      <!-- Category Filter Pills -->
+      <nav class="filter-bar" id="filterBar" aria-label="Filter apps by category"></nav>
+
+      <!-- Featured Single-Row Swiss Grid -->
+      <section class="section-block" id="featuredSection" aria-labelledby="featuredLabel">
         <div class="section-head">
           <svg class="section-star" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>
           <h2 class="section-label" id="featuredLabel">FLAGSHIP</h2>
@@ -136,7 +156,7 @@
       </section>
 
       <!-- Secondary Row -->
-      <section class="section-block section-secondary" aria-labelledby="moreLabel">
+      <section class="section-block section-secondary" id="secondarySection" aria-labelledby="moreLabel">
         <div class="section-head">
           <svg class="section-star" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>
           <h2 class="section-label" id="moreLabel">MORE</h2>
@@ -178,6 +198,34 @@
       <div class="palette-results" id="paletteResults" role="listbox" aria-label="Matching apps"></div>
     </div>
   </div>
+
+  <!-- App Spotlight / Quick-Preview Modal -->
+  <div class="spotlight-backdrop" id="spotlightBackdrop" hidden>
+    <div class="spotlight-card" role="dialog" aria-modal="true" aria-labelledby="spotTitle">
+      <button type="button" class="spot-close" id="spotCloseBtn" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="spot-head">
+        <div class="spot-icon" id="spotIcon"></div>
+        <div class="spot-head-meta">
+          <span class="spot-cat" id="spotCat">Flagship</span>
+          <h3 class="spot-title" id="spotTitle">App Name</h3>
+          <span class="spot-status" id="spotStatus"><span class="s-dot"></span><span id="spotStatusTxt">Online</span></span>
+        </div>
+      </div>
+      <p class="spot-desc" id="spotDesc"></p>
+      <div class="spot-tags" id="spotTags"></div>
+      <div class="spot-actions">
+        <a class="spot-cta-primary" id="spotOpenLink" href="#" target="_blank" rel="noopener noreferrer">Open App ↗</a>
+        <a class="spot-cta-ghost" id="spotRepoLink" href="#" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-to-Top Pill -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+  </button>
 
   <!-- Update Ready Toast -->
   <div class="update-toast" id="updateToast" role="status" aria-live="polite" hidden>
